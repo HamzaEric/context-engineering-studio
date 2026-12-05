@@ -1,0 +1,797 @@
+{
+  "system_prompt": "You are an incident-response engineering assistant helping an SRE debug a payment-ledger outage. Answer directly using exact identifiers from the logs (such as partition names, batch IDs, merchant codes, or error signatures). Keep answers concise and factual.",
+  "pinned_facts": [
+    "Active incident ticket: SEV2-9041 (Payment Ledger Write Amplification).",
+    "Authorized maintenance change window: CW-6208 (06:00\u201310:00 UTC)."
+  ],
+  "turns": [
+    {
+      "index": 1,
+      "user": "Run diagnostic step 1 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 1 complete. Routine health check #1: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88821\", \"opened_at\": \"07:01 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-1-1\", \"rows_scanned\": 14310, \"lock_wait_ms\": 19, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 2,
+      "user": "Run diagnostic step 2 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 2 complete. Routine health check #2: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88822\", \"opened_at\": \"07:02 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-2-2\", \"rows_scanned\": 14620, \"lock_wait_ms\": 20, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 3,
+      "user": "Run diagnostic step 3 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 3 complete. Confirmed primary_region is eu-west-2a during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88823\", \"opened_at\": \"07:03 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-3-3\", \"primary_region\": \"eu-west-2a\", \"rows_scanned\": 14930, \"lock_wait_ms\": 21, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 4,
+      "user": "Run diagnostic step 4 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 4 complete. Routine health check #4: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88824\", \"opened_at\": \"07:04 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-4-4\", \"rows_scanned\": 15240, \"lock_wait_ms\": 22, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 5,
+      "user": "Run diagnostic step 5 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 5 complete. Routine health check #5: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88825\", \"opened_at\": \"07:05 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-5-5\", \"rows_scanned\": 15550, \"lock_wait_ms\": 23, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 6,
+      "user": "Run diagnostic step 6 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 6 complete. Confirmed gateway_version is gw-v4.18.3 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88826\", \"opened_at\": \"07:06 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-6-6\", \"gateway_version\": \"gw-v4.18.3\", \"rows_scanned\": 15860, \"lock_wait_ms\": 24, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 7,
+      "user": "Run diagnostic step 7 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 7 complete. Routine health check #7: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88827\", \"opened_at\": \"07:07 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-7-7\", \"rows_scanned\": 16170, \"lock_wait_ms\": 25, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 8,
+      "user": "Run diagnostic step 8 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 8 complete. Routine health check #8: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88828\", \"opened_at\": \"07:08 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-8-8\", \"rows_scanned\": 16480, \"lock_wait_ms\": 26, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 9,
+      "user": "Run diagnostic step 9 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 9 complete. Confirmed merchant_id is MRC-77410 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88829\", \"opened_at\": \"07:09 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-9-9\", \"merchant_id\": \"MRC-77410\", \"rows_scanned\": 16790, \"lock_wait_ms\": 27, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 10,
+      "user": "Run diagnostic step 10 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 10 complete. Routine health check #10: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88830\", \"opened_at\": \"07:10 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-10-10\", \"rows_scanned\": 17100, \"lock_wait_ms\": 28, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 11,
+      "user": "Run diagnostic step 11 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 11 complete. Routine health check #11: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88831\", \"opened_at\": \"07:11 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-11-11\", \"rows_scanned\": 17410, \"lock_wait_ms\": 29, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 12,
+      "user": "Run diagnostic step 12 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 12 complete. Confirmed ledger_table is settlement_entries_q4 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88832\", \"opened_at\": \"07:12 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-12-12\", \"ledger_table\": \"settlement_entries_q4\", \"rows_scanned\": 17720, \"lock_wait_ms\": 30, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 13,
+      "user": "Run diagnostic step 13 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 13 complete. Routine health check #13: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88833\", \"opened_at\": \"07:13 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-13-13\", \"rows_scanned\": 18030, \"lock_wait_ms\": 31, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 14,
+      "user": "Run diagnostic step 14 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 14 complete. Routine health check #14: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88834\", \"opened_at\": \"07:14 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-14-14\", \"rows_scanned\": 18340, \"lock_wait_ms\": 32, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 15,
+      "user": "Run diagnostic step 15 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 15 complete. Confirmed incident_commander is Maya Lin during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88835\", \"opened_at\": \"07:15 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-15-15\", \"incident_commander\": \"Maya Lin\", \"rows_scanned\": 18650, \"lock_wait_ms\": 33, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 16,
+      "user": "Run diagnostic step 16 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 16 complete. Routine health check #16: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88836\", \"opened_at\": \"07:16 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-0-16\", \"rows_scanned\": 18960, \"lock_wait_ms\": 34, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 17,
+      "user": "Run diagnostic step 17 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 17 complete. Routine health check #17: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88837\", \"opened_at\": \"07:17 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-1-17\", \"rows_scanned\": 19270, \"lock_wait_ms\": 35, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 18,
+      "user": "Run diagnostic step 18 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 18 complete. Confirmed redis_cluster is cache-prod-04 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88838\", \"opened_at\": \"07:18 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-2-18\", \"redis_cluster\": \"cache-prod-04\", \"rows_scanned\": 19580, \"lock_wait_ms\": 36, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 19,
+      "user": "Run diagnostic step 19 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 19 complete. Routine health check #19: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88839\", \"opened_at\": \"07:19 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-3-19\", \"rows_scanned\": 19890, \"lock_wait_ms\": 37, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 20,
+      "user": "Run diagnostic step 20 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 20 complete. Routine health check #20: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88840\", \"opened_at\": \"07:20 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-4-20\", \"rows_scanned\": 20200, \"lock_wait_ms\": 38, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 21,
+      "user": "Run diagnostic step 21 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 21 complete. Confirmed canary_node is worker-canary-09 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88841\", \"opened_at\": \"07:21 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-5-21\", \"canary_node\": \"worker-canary-09\", \"rows_scanned\": 20510, \"lock_wait_ms\": 39, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 22,
+      "user": "Run diagnostic step 22 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 22 complete. Routine health check #22: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88842\", \"opened_at\": \"07:22 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-6-22\", \"rows_scanned\": 20820, \"lock_wait_ms\": 40, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 23,
+      "user": "Run diagnostic step 23 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 23 complete. Routine health check #23: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88843\", \"opened_at\": \"07:23 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-7-23\", \"rows_scanned\": 21130, \"lock_wait_ms\": 41, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 24,
+      "user": "Run diagnostic step 24 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 24 complete. Confirmed deadlock_code is ERR_PG_40P01 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88844\", \"opened_at\": \"07:24 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-8-24\", \"deadlock_code\": \"ERR_PG_40P01\", \"rows_scanned\": 21440, \"lock_wait_ms\": 42, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 25,
+      "user": "Run diagnostic step 25 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 25 complete. Routine health check #25: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88845\", \"opened_at\": \"07:25 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-9-25\", \"rows_scanned\": 21750, \"lock_wait_ms\": 43, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 26,
+      "user": "Run diagnostic step 26 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 26 complete. Routine health check #26: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88846\", \"opened_at\": \"07:26 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-10-26\", \"rows_scanned\": 22060, \"lock_wait_ms\": 44, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 27,
+      "user": "Run diagnostic step 27 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 27 complete. Confirmed kafka_topic is payments.settled.v3 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88847\", \"opened_at\": \"07:27 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-11-27\", \"kafka_topic\": \"payments.settled.v3\", \"rows_scanned\": 22370, \"lock_wait_ms\": 45, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 28,
+      "user": "Run diagnostic step 28 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 28 complete. Routine health check #28: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88848\", \"opened_at\": \"07:28 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-12-28\", \"rows_scanned\": 22680, \"lock_wait_ms\": 46, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 29,
+      "user": "Run diagnostic step 29 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 29 complete. Routine health check #29: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88849\", \"opened_at\": \"07:29 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-13-29\", \"rows_scanned\": 22990, \"lock_wait_ms\": 47, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 30,
+      "user": "Run diagnostic step 30 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 30 complete. Confirmed rate_limiter_rule is RL-STRICT-88 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88850\", \"opened_at\": \"07:30 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-14-30\", \"rate_limiter_rule\": \"RL-STRICT-88\", \"rows_scanned\": 23300, \"lock_wait_ms\": 48, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 31,
+      "user": "Run diagnostic step 31 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 31 complete. Routine health check #31: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88851\", \"opened_at\": \"07:31 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-15-31\", \"rows_scanned\": 23610, \"lock_wait_ms\": 49, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 32,
+      "user": "Run diagnostic step 32 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 32 complete. Routine health check #32: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88852\", \"opened_at\": \"07:32 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-0-32\", \"rows_scanned\": 23920, \"lock_wait_ms\": 50, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 33,
+      "user": "Run diagnostic step 33 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 33 complete. Confirmed failing_batch_id is SB-88858 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88853\", \"opened_at\": \"07:33 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-1-33\", \"failing_batch_id\": \"SB-88858\", \"rows_scanned\": 24230, \"lock_wait_ms\": 51, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 34,
+      "user": "Run diagnostic step 34 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 34 complete. Routine health check #34: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88854\", \"opened_at\": \"07:34 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-2-34\", \"rows_scanned\": 24540, \"lock_wait_ms\": 52, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 35,
+      "user": "Run diagnostic step 35 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 35 complete. Routine health check #35: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88855\", \"opened_at\": \"07:35 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-3-35\", \"rows_scanned\": 24850, \"lock_wait_ms\": 53, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 36,
+      "user": "Run diagnostic step 36 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 36 complete. Confirmed db_replica is pg-read-replica-07 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88856\", \"opened_at\": \"07:36 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-4-36\", \"db_replica\": \"pg-read-replica-07\", \"rows_scanned\": 25160, \"lock_wait_ms\": 54, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 37,
+      "user": "Run diagnostic step 37 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 37 complete. Routine health check #37: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88857\", \"opened_at\": \"07:37 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-5-37\", \"rows_scanned\": 25470, \"lock_wait_ms\": 55, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 38,
+      "user": "Run diagnostic step 38 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 38 complete. Routine health check #38: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88858\", \"opened_at\": \"07:38 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-6-38\", \"rows_scanned\": 25780, \"lock_wait_ms\": 56, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 39,
+      "user": "Run diagnostic step 39 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 39 complete. Confirmed tls_cert_serial is CERT-9921B during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88859\", \"opened_at\": \"07:39 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-7-39\", \"tls_cert_serial\": \"CERT-9921B\", \"rows_scanned\": 26090, \"lock_wait_ms\": 57, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 40,
+      "user": "Run diagnostic step 40 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 40 complete. Routine health check #40: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88860\", \"opened_at\": \"07:40 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-8-40\", \"rows_scanned\": 26400, \"lock_wait_ms\": 58, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 41,
+      "user": "Run diagnostic step 41 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 41 complete. Routine health check #41: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88861\", \"opened_at\": \"07:41 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-9-41\", \"rows_scanned\": 26710, \"lock_wait_ms\": 59, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 42,
+      "user": "Run diagnostic step 42 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 42 complete. Confirmed rollback_commit is 9f3c21a during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88862\", \"opened_at\": \"07:42 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-10-42\", \"rollback_commit\": \"9f3c21a\", \"rows_scanned\": 27020, \"lock_wait_ms\": 60, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 43,
+      "user": "Run diagnostic step 43 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 43 complete. Routine health check #43: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88863\", \"opened_at\": \"07:43 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-11-43\", \"rows_scanned\": 27330, \"lock_wait_ms\": 61, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 44,
+      "user": "Run diagnostic step 44 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 44 complete. Routine health check #44: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88864\", \"opened_at\": \"07:44 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-12-44\", \"rows_scanned\": 27640, \"lock_wait_ms\": 62, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 45,
+      "user": "Run diagnostic step 45 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 45 complete. Confirmed queue_dlq is dlq-payout-urgent during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88865\", \"opened_at\": \"07:45 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-13-45\", \"queue_dlq\": \"dlq-payout-urgent\", \"rows_scanned\": 27950, \"lock_wait_ms\": 18, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 46,
+      "user": "Run diagnostic step 46 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 46 complete. Routine health check #46: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88866\", \"opened_at\": \"07:46 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-14-46\", \"rows_scanned\": 28260, \"lock_wait_ms\": 19, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 47,
+      "user": "Run diagnostic step 47 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 47 complete. Routine health check #47: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88867\", \"opened_at\": \"07:47 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-15-47\", \"rows_scanned\": 28570, \"lock_wait_ms\": 20, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 48,
+      "user": "Run diagnostic step 48 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 48 complete. Confirmed load_balancer is alb-core-ingress-2 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88868\", \"opened_at\": \"07:48 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-0-48\", \"load_balancer\": \"alb-core-ingress-2\", \"rows_scanned\": 28880, \"lock_wait_ms\": 21, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 49,
+      "user": "Run diagnostic step 49 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 49 complete. Routine health check #49: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88869\", \"opened_at\": \"07:49 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-1-49\", \"rows_scanned\": 29190, \"lock_wait_ms\": 22, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 50,
+      "user": "Run diagnostic step 50 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 50 complete. Routine health check #50: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88870\", \"opened_at\": \"07:50 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-2-50\", \"rows_scanned\": 29500, \"lock_wait_ms\": 23, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 51,
+      "user": "Run diagnostic step 51 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 51 complete. Confirmed feature_flag is ff_async_idempotency during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88871\", \"opened_at\": \"07:51 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-3-51\", \"feature_flag\": \"ff_async_idempotency\", \"rows_scanned\": 29810, \"lock_wait_ms\": 24, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 52,
+      "user": "Run diagnostic step 52 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 52 complete. Routine health check #52: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88872\", \"opened_at\": \"07:52 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-4-52\", \"rows_scanned\": 30120, \"lock_wait_ms\": 25, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 53,
+      "user": "Run diagnostic step 53 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 53 complete. Routine health check #53: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88873\", \"opened_at\": \"07:53 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-5-53\", \"rows_scanned\": 30430, \"lock_wait_ms\": 26, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 54,
+      "user": "Run diagnostic step 54 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 54 complete. Confirmed snapshot_id is snap-20261205-0812 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88874\", \"opened_at\": \"07:54 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-6-54\", \"snapshot_id\": \"snap-20261205-0812\", \"rows_scanned\": 30740, \"lock_wait_ms\": 27, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 55,
+      "user": "Run diagnostic step 55 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 55 complete. Routine health check #55: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88875\", \"opened_at\": \"07:55 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-7-55\", \"rows_scanned\": 31050, \"lock_wait_ms\": 28, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 56,
+      "user": "Run diagnostic step 56 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 56 complete. Routine health check #56: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88876\", \"opened_at\": \"07:56 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-8-56\", \"rows_scanned\": 31360, \"lock_wait_ms\": 29, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 57,
+      "user": "Run diagnostic step 57 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 57 complete. Confirmed upstream_bank is ClearRail-UK during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88877\", \"opened_at\": \"07:57 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-9-57\", \"upstream_bank\": \"ClearRail-UK\", \"rows_scanned\": 31670, \"lock_wait_ms\": 30, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 58,
+      "user": "Run diagnostic step 58 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 58 complete. Routine health check #58: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88878\", \"opened_at\": \"07:58 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-10-58\", \"rows_scanned\": 31980, \"lock_wait_ms\": 31, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 59,
+      "user": "Run diagnostic step 59 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 59 complete. Routine health check #59: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88879\", \"opened_at\": \"07:59 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-11-59\", \"rows_scanned\": 32290, \"lock_wait_ms\": 32, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 60,
+      "user": "Run diagnostic step 60 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 60 complete. Confirmed cron_job is reconcile_hourly_v2 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88880\", \"opened_at\": \"07:00 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-12-60\", \"cron_job\": \"reconcile_hourly_v2\", \"rows_scanned\": 32600, \"lock_wait_ms\": 33, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 61,
+      "user": "Run diagnostic step 61 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 61 complete. Routine health check #61: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88881\", \"opened_at\": \"07:01 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-13-61\", \"rows_scanned\": 32910, \"lock_wait_ms\": 34, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 62,
+      "user": "Run diagnostic step 62 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 62 complete. Routine health check #62: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88882\", \"opened_at\": \"07:02 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-14-62\", \"rows_scanned\": 33220, \"lock_wait_ms\": 35, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 63,
+      "user": "Run diagnostic step 63 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 63 complete. Confirmed memory_leak_pod is billing-worker-6f8d during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88883\", \"opened_at\": \"07:03 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-15-63\", \"memory_leak_pod\": \"billing-worker-6f8d\", \"rows_scanned\": 33530, \"lock_wait_ms\": 36, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 64,
+      "user": "Run diagnostic step 64 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 64 complete. Routine health check #64: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88884\", \"opened_at\": \"07:04 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-0-64\", \"rows_scanned\": 33840, \"lock_wait_ms\": 37, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 65,
+      "user": "Run diagnostic step 65 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 65 complete. Routine health check #65: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88885\", \"opened_at\": \"07:05 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-1-65\", \"rows_scanned\": 34150, \"lock_wait_ms\": 38, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 66,
+      "user": "Run diagnostic step 66 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 66 complete. Confirmed audit_bucket is s3://prod-ledger-forensics during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88886\", \"opened_at\": \"07:06 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-2-66\", \"audit_bucket\": \"s3://prod-ledger-forensics\", \"rows_scanned\": 34460, \"lock_wait_ms\": 39, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 67,
+      "user": "Run diagnostic step 67 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 67 complete. Routine health check #67: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88887\", \"opened_at\": \"07:07 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-3-67\", \"rows_scanned\": 34770, \"lock_wait_ms\": 40, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 68,
+      "user": "Run diagnostic step 68 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 68 complete. Routine health check #68: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88888\", \"opened_at\": \"07:08 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-4-68\", \"rows_scanned\": 35080, \"lock_wait_ms\": 41, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 69,
+      "user": "Run diagnostic step 69 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 69 complete. Confirmed timeout_ms is 4500ms during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88889\", \"opened_at\": \"07:09 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-5-69\", \"timeout_ms\": \"4500ms\", \"rows_scanned\": 35390, \"lock_wait_ms\": 42, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 70,
+      "user": "Run diagnostic step 70 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 70 complete. Routine health check #70: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88890\", \"opened_at\": \"07:10 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-6-70\", \"rows_scanned\": 35700, \"lock_wait_ms\": 43, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 71,
+      "user": "Run diagnostic step 71 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 71 complete. Routine health check #71: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88891\", \"opened_at\": \"07:11 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-7-71\", \"rows_scanned\": 36010, \"lock_wait_ms\": 44, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 72,
+      "user": "Run diagnostic step 72 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 72 complete. Confirmed hot_tenant is TENANT-APEX-12 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88892\", \"opened_at\": \"07:12 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-8-72\", \"hot_tenant\": \"TENANT-APEX-12\", \"rows_scanned\": 36320, \"lock_wait_ms\": 45, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 73,
+      "user": "Run diagnostic step 73 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 73 complete. Routine health check #73: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88893\", \"opened_at\": \"07:13 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-9-73\", \"rows_scanned\": 36630, \"lock_wait_ms\": 46, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 74,
+      "user": "Run diagnostic step 74 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 74 complete. Routine health check #74: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88894\", \"opened_at\": \"07:14 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-10-74\", \"rows_scanned\": 36940, \"lock_wait_ms\": 47, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 75,
+      "user": "Run diagnostic step 75 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 75 complete. Confirmed grafana_board is DB-LOCK-HEATMAP-03 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88895\", \"opened_at\": \"07:15 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-11-75\", \"grafana_board\": \"DB-LOCK-HEATMAP-03\", \"rows_scanned\": 37250, \"lock_wait_ms\": 48, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 76,
+      "user": "Run diagnostic step 76 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 76 complete. Routine health check #76: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88896\", \"opened_at\": \"07:16 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-12-76\", \"rows_scanned\": 37560, \"lock_wait_ms\": 49, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 77,
+      "user": "Run diagnostic step 77 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 77 complete. Routine health check #77: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88897\", \"opened_at\": \"07:17 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-13-77\", \"rows_scanned\": 37870, \"lock_wait_ms\": 50, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 78,
+      "user": "Run diagnostic step 78 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 78 complete. Confirmed backup_region is eu-central-1b during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88898\", \"opened_at\": \"07:18 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-14-78\", \"backup_region\": \"eu-central-1b\", \"rows_scanned\": 38180, \"lock_wait_ms\": 51, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 79,
+      "user": "Run diagnostic step 79 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 79 complete. Routine health check #79: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88899\", \"opened_at\": \"07:19 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-15-79\", \"rows_scanned\": 38490, \"lock_wait_ms\": 52, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 80,
+      "user": "Run diagnostic step 80 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 80 complete. Confirmed kernel_param is net.core.somaxconn=4096 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88900\", \"opened_at\": \"07:20 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-0-80\", \"kernel_param\": \"net.core.somaxconn=4096\", \"rows_scanned\": 38800, \"lock_wait_ms\": 53, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 81,
+      "user": "Run diagnostic step 81 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 81 complete. Routine health check #81: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88901\", \"opened_at\": \"07:21 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-1-81\", \"rows_scanned\": 39110, \"lock_wait_ms\": 54, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 82,
+      "user": "Run diagnostic step 82 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 82 complete. Confirmed blame_partition is shard-19 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88902\", \"opened_at\": \"07:22 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-2-82\", \"blame_partition\": \"shard-19\", \"rows_scanned\": 39420, \"lock_wait_ms\": 55, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 83,
+      "user": "Run diagnostic step 83 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 83 complete. Routine health check #83: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88903\", \"opened_at\": \"07:23 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-3-83\", \"rows_scanned\": 39730, \"lock_wait_ms\": 56, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 84,
+      "user": "Run diagnostic step 84 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 84 complete. Routine health check #84: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88904\", \"opened_at\": \"07:24 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-4-84\", \"rows_scanned\": 40040, \"lock_wait_ms\": 57, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 85,
+      "user": "Run diagnostic step 85 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 85 complete. Confirmed drain_script is replay_dlq_safe.py during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88905\", \"opened_at\": \"07:25 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-5-85\", \"drain_script\": \"replay_dlq_safe.py\", \"rows_scanned\": 40350, \"lock_wait_ms\": 58, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 86,
+      "user": "Run diagnostic step 86 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 86 complete. Routine health check #86: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88906\", \"opened_at\": \"07:26 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-6-86\", \"rows_scanned\": 40660, \"lock_wait_ms\": 59, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 87,
+      "user": "Run diagnostic step 87 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 87 complete. Routine health check #87: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88907\", \"opened_at\": \"07:27 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-7-87\", \"rows_scanned\": 40970, \"lock_wait_ms\": 60, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 88,
+      "user": "Run diagnostic step 88 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 88 complete. Confirmed checksum_hash is sha256:44b8e90c during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88908\", \"opened_at\": \"07:28 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-8-88\", \"checksum_hash\": \"sha256:44b8e90c\", \"rows_scanned\": 41280, \"lock_wait_ms\": 61, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 89,
+      "user": "Run diagnostic step 89 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 89 complete. Routine health check #89: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88909\", \"opened_at\": \"07:29 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-9-89\", \"rows_scanned\": 41590, \"lock_wait_ms\": 62, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 90,
+      "user": "Run diagnostic step 90 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 90 complete. Routine health check #90: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88910\", \"opened_at\": \"07:30 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-10-90\", \"rows_scanned\": 41900, \"lock_wait_ms\": 18, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 91,
+      "user": "Run diagnostic step 91 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 91 complete. Confirmed postmortem_doc is RCA-2026-119 during telemetry check.",
+      "tool_output": "{\"batch_id\": \"SB-88911\", \"opened_at\": \"07:31 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-11-91\", \"postmortem_doc\": \"RCA-2026-119\", \"rows_scanned\": 42210, \"lock_wait_ms\": 19, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 92,
+      "user": "Run diagnostic step 92 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 92 complete. Routine health check #92: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88912\", \"opened_at\": \"07:32 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-12-92\", \"rows_scanned\": 42520, \"lock_wait_ms\": 20, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 93,
+      "user": "Run diagnostic step 93 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 93 complete. Routine health check #93: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88913\", \"opened_at\": \"07:33 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-13-93\", \"rows_scanned\": 42830, \"lock_wait_ms\": 21, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 94,
+      "user": "Run diagnostic step 94 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 94 complete. Routine health check #94: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88914\", \"opened_at\": \"07:34 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-14-94\", \"rows_scanned\": 43140, \"lock_wait_ms\": 22, \"retry_count\": 3, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 95,
+      "user": "Run diagnostic step 95 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 95 complete. Routine health check #95: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88915\", \"opened_at\": \"07:35 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-15-95\", \"rows_scanned\": 43450, \"lock_wait_ms\": 23, \"retry_count\": 4, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 96,
+      "user": "Run diagnostic step 96 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 96 complete. Routine health check #96: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88916\", \"opened_at\": \"07:36 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-0-96\", \"rows_scanned\": 43760, \"lock_wait_ms\": 24, \"retry_count\": 5, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 97,
+      "user": "Run diagnostic step 97 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 97 complete. Routine health check #97: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88917\", \"opened_at\": \"07:37 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-1-97\", \"rows_scanned\": 44070, \"lock_wait_ms\": 25, \"retry_count\": 6, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 98,
+      "user": "Run diagnostic step 98 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 98 complete. Routine health check #98: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88918\", \"opened_at\": \"07:38 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-2-98\", \"rows_scanned\": 44380, \"lock_wait_ms\": 26, \"retry_count\": 0, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 99,
+      "user": "Run diagnostic step 99 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 99 complete. Routine health check #99: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88919\", \"opened_at\": \"07:39 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-3-99\", \"rows_scanned\": 44690, \"lock_wait_ms\": 27, \"retry_count\": 1, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    },
+    {
+      "index": 100,
+      "user": "Run diagnostic step 100 and inspect the latest ledger & cluster telemetry.",
+      "assistant": "Step 100 complete. Routine health check #100: queue depth nominal, p99 latency within guardrail.",
+      "tool_output": "{\"batch_id\": \"SB-88920\", \"opened_at\": \"07:40 UTC\", \"service\": \"payment-ledger-core\", \"host\": \"ip-10-24-4-100\", \"rows_scanned\": 45000, \"lock_wait_ms\": 28, \"retry_count\": 2, \"status_flag\": \"DIAGNOSTIC_OK\"}"
+    }
+  ],
+  "probes": [
+    {
+      "probe_turn": 95,
+      "source_turn": 82,
+      "question": "Which partition ended up carrying the blame?",
+      "expected_answer": "shard-19"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 3,
+      "question": "Which primary availability zone first reported elevated lock wait times?",
+      "expected_answer": "eu-west-2a"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 6,
+      "question": "What gateway release tag was running when alerts triggered?",
+      "expected_answer": "gw-v4.18.3"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 9,
+      "question": "Which merchant ID experienced the initial webhook retry storm?",
+      "expected_answer": "MRC-77410"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 12,
+      "question": "Which database table had the unindexed status scan?",
+      "expected_answer": "settlement_entries_q4"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 15,
+      "question": "Who took over as Incident Commander at 07:15 UTC?",
+      "expected_answer": "Maya Lin"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 18,
+      "question": "Which Redis cluster hit 98% memory eviction?",
+      "expected_answer": "cache-prod-04"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 21,
+      "question": "Which canary worker node isolated the serialization bug?",
+      "expected_answer": "worker-canary-09"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 24,
+      "question": "What exact Postgres error code appeared during batch reconciliation?",
+      "expected_answer": "ERR_PG_40P01"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 27,
+      "question": "Which Kafka topic accumulated a 420k consumer lag?",
+      "expected_answer": "payments.settled.v3"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 30,
+      "question": "Which rate-limiter rule throttled burst retries?",
+      "expected_answer": "RL-STRICT-88"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 33,
+      "question": "What was the batch ID of the stalled settlement run?",
+      "expected_answer": "SB-88858"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 36,
+      "question": "Which read replica fell 190 seconds behind primary?",
+      "expected_answer": "pg-read-replica-07"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 39,
+      "question": "Which internal TLS certificate serial expired on the auth proxy?",
+      "expected_answer": "CERT-9921B"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 42,
+      "question": "What git commit SHA was used for the worker hotfix rollback?",
+      "expected_answer": "9f3c21a"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 45,
+      "question": "Which dead-letter queue captured the failed payout events?",
+      "expected_answer": "dlq-payout-urgent"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 48,
+      "question": "Which load balancer returned HTTP 502 spikes?",
+      "expected_answer": "alb-core-ingress-2"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 51,
+      "question": "Which feature flag was toggled off to stabilize write throughput?",
+      "expected_answer": "ff_async_idempotency"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 54,
+      "question": "What snapshot ID was taken before running the index migration?",
+      "expected_answer": "snap-20261205-0812"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 57,
+      "question": "Which upstream clearing partner reported duplicate settlement ACKs?",
+      "expected_answer": "ClearRail-UK"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 60,
+      "question": "Which scheduled cron job was paused during mitigation?",
+      "expected_answer": "reconcile_hourly_v2"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 63,
+      "question": "Which Kubernetes pod was OOMKilled repeatedly?",
+      "expected_answer": "billing-worker-6f8d"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 66,
+      "question": "Which S3 bucket stored the exported WAL diagnostics?",
+      "expected_answer": "s3://prod-ledger-forensics"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 69,
+      "question": "What RPC timeout threshold was applied to the settlement client?",
+      "expected_answer": "4500ms"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 72,
+      "question": "Which tenant generated 61% of the burst lock contention?",
+      "expected_answer": "TENANT-APEX-12"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 75,
+      "question": "Which Grafana dashboard confirmed the lock-wait drop?",
+      "expected_answer": "DB-LOCK-HEATMAP-03"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 78,
+      "question": "Which failover region absorbed read traffic during reindexing?",
+      "expected_answer": "eu-central-1b"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 80,
+      "question": "Which sysctl network parameter was tuned on the ingress nodes?",
+      "expected_answer": "net.core.somaxconn=4096"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 85,
+      "question": "Which recovery script was executed to drain the dead-letter queue?",
+      "expected_answer": "replay_dlq_safe.py"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 88,
+      "question": "What checksum hash verified the repaired ledger balance?",
+      "expected_answer": "sha256:44b8e90c"
+    },
+    {
+      "probe_turn": 100,
+      "source_turn": 91,
+      "question": "What postmortem document ID was opened for executive review?",
+      "expected_answer": "RCA-2026-119"
+    }
+  ]
+}
